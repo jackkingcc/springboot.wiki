@@ -1,1 +1,45 @@
 == Jdk Dynamic Proxy
+Proxy类的newProxyInstance方法会创建一个继承Proxy并实现目标类所有接口的临时类。
+=== Example
+----
+public interface Helloable {
+    void sayHello();
+}
+----
+----
+public class TargetObj implements  Helloable{
+    @Override
+    public void sayHello() {
+        System.out.println("Hello Jack");
+    }
+}
+----
+----
+public class JDKDynamicProxyTest implements InvocationHandler {
+
+    private Object obj;
+
+    public JDKDynamicProxyTest(Object obj){
+        super();
+        this.obj=obj;
+    }
+
+    public Object getProxy(){
+        return Proxy.newProxyInstance(obj.getClass().getClassLoader(),obj.getClass().getInterfaces(),this);
+    }
+
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        System.out.println("Proxy on method "+method.getName());
+        method.invoke(obj);
+        return null;
+    }
+
+    public static void main(String[] args) {
+        TargetObj obj = new TargetObj();
+       JDKDynamicProxyTest test = new JDKDynamicProxyTest(obj);
+        Helloable proxyObj = (Helloable) test.getProxy();
+        proxyObj.sayHello();
+    }
+}
+----
