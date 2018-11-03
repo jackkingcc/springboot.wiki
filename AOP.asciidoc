@@ -1,5 +1,6 @@
 == Jdk Dynamic Proxy
 Proxy类的newProxyInstance方法会创建一个继承Proxy并实现目标类所有接口的临时类。
+
 === Example
 ----
 public interface Helloable {
