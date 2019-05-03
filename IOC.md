@@ -8,7 +8,7 @@ ClassPathXmlApplicationContext ac = new ClassPathXmlApplicationContext(configLoc
 
 重要的模板方法AbstractApplicationContext.refresh()定义了所有的启动过程
 
-## prepareRefresh
+### prepareRefresh
 
 *  首先初始化property sources，默认空实现
 ~~~
@@ -24,7 +24,7 @@ getEnvironment().validateRequiredProperties();
 this.propertyResolver.validateRequiredProperties();
 ~~~
 
-## obtainFreshBeanFactory
+### obtainFreshBeanFactory
  获得初始的beanfactory
 ~~~
 ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();
@@ -82,4 +82,16 @@ DefaultDocumentLoader.loadDucument()的代码如下，可以看出通过工程�
 	DocumentBuilder builder = createDocumentBuilder(factory, entityResolver, errorHandler);
 		return builder.parse(inputSource);
 ~~~
+
+### prepareBeanFactory
+~~~
+beanFactory.ignoreDependencyInterface(EnvironmentAware.class);
+beanFactory.registerResolvableDependency(BeanFactory.class, beanFactory);
+~~~
+### postProcessBeanFactory
+空实现
+
+### invokeBeanFactoryPostProcessors
+
+
 
