@@ -24,7 +24,7 @@ getEnvironment().validateRequiredProperties();
   this.propertyResolver.validateRequiredProperties();
 ~~~
 
-### obtainFreshBeanFactory
+#### obtainFreshBeanFactory
 获得初始的beanfactory
 ~~~
 ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();
@@ -36,9 +36,50 @@ if (hasBeanFactory()) {
 			destroyBeans();
 			closeBeanFactory();
 		}
+	//Create DefaultListableBeanFactory	
 DefaultListableBeanFactory beanFactory = createBeanFactory();
 			beanFactory.setSerializationId(getId());
 			customizeBeanFactory(beanFactory);
 			loadBeanDefinitions(beanFactory);
+~~~
+
+customizedBeanFactory()设置Bean的可重复定义性和是否允许循环引用，默认都为否。的代码如下
+~~~
+		if (this.allowBeanDefinitionOverriding != null) {
+			beanFactory.setAllowBeanDefinitionOverriding(this.allowBeanDefinitionOverriding);
+		}
+		if (this.allowCircularReferences != null) {
+			beanFactory.setAllowCircularReferences(this.allowCircularReferences);
+		}
+~~~
+
+loadBeanDefinitions()首先初始化一个XmlBeanDefinitionReader来读取Bean定义
+~~~
+		Resource[] configResources = getConfigResources();
+		if (configResources != null) {
+			reader.loadBeanDefinitions(configResources);
+		}
+		
+		String[] configLocations = getConfigLocations();
+		if (configLocations != null) {
+			reader.loadBeanDefinitions(configLocations);
+		}
+~~~
+AbstractBeanDefinitionReader.loadBeanDefinitions(String location, @Nullable Set<Resource> actualResources)
+~~~
+	Resource[] resources = ((ResourcePatternResolver) resourceLoader).getResources(location);
+	int count = loadBeanDefinitions(resources);
+~~~
+最后在XmlBeanDefinitionReader.doLoadBeanDefinitions(InputSurce inputSource,Resource resource)借助DocumentLoader加载Bean
+~~~
+Document doc = doLoadDocument(inputSource, resource);
+int count = registerBeanDefinitions(doc, resource);
+~~~
+
+DefaultDocumentLoader.loadDucument()的代码如下，可以看出通过工程模式来创建DocumentBuilder，然后用之来解析文件
+~~~
+	DocumentBuilderFactory factory = createDocumentBuilderFactory(validationMode, namespaceAware);
+	DocumentBuilder builder = createDocumentBuilder(factory, entityResolver, errorHandler);
+		return builder.parse(inputSource);
 ~~~
 
