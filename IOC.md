@@ -10,13 +10,13 @@ ClassPathXmlApplicationContext ac = new ClassPathXmlApplicationContext(configLoc
 
 ## prepareRefresh
 
-首先初始化property sources，默认空实现
+*  首先初始化property sources，默认空实现
 ~~~
 // Initialize any placeholder property sources in the context environment.
 initPropertySources();
 ~~~
 
-验证属性，通过PropertyResolver.setRequiredPropertites(String...)来添加需要验证的属性
+*  验证属性，通过PropertyResolver.setRequiredPropertites(String...)来添加需要验证的属性
 ~~~
 getEnvironment().validateRequiredProperties();
 ~~~
@@ -25,12 +25,12 @@ getEnvironment().validateRequiredProperties();
 ~~~
 
 ## obtainFreshBeanFactory
-获得初始的beanfactory
+ 获得初始的beanfactory
 ~~~
 ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();
 ~~~
 
-重要的方法在AbstractRefreshableApplicationContext.refreshBeanFactory()
+ 重要的方法在AbstractRefreshableApplicationContext.refreshBeanFactory()
 ~~~
 if (hasBeanFactory()) {
 			destroyBeans();
@@ -43,7 +43,7 @@ DefaultListableBeanFactory beanFactory = createBeanFactory();
 			loadBeanDefinitions(beanFactory);
 ~~~
 
-customizedBeanFactory()设置Bean的可重复定义性和是否允许循环引用，默认都为否。的代码如下
+ * customizedBeanFactory()设置Bean的可重复定义性和是否允许循环引用，默认都为否。的代码如下
 ~~~
 		if (this.allowBeanDefinitionOverriding != null) {
 			beanFactory.setAllowBeanDefinitionOverriding(this.allowBeanDefinitionOverriding);
@@ -53,7 +53,7 @@ customizedBeanFactory()设置Bean的可重复定义性和是否允许循环引�
 		}
 ~~~
 
-loadBeanDefinitions()首先初始化一个XmlBeanDefinitionReader来读取Bean定义
+* loadBeanDefinitions()首先初始化一个XmlBeanDefinitionReader来读取Bean定义
 ~~~
 		Resource[] configResources = getConfigResources();
 		if (configResources != null) {
