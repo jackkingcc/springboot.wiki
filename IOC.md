@@ -21,7 +21,7 @@ initPropertySources();
 getEnvironment().validateRequiredProperties();
 ~~~
 ~~~
-  this.propertyResolver.validateRequiredProperties();
+this.propertyResolver.validateRequiredProperties();
 ~~~
 
 ## obtainFreshBeanFactory
