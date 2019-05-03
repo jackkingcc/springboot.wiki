@@ -24,7 +24,7 @@ getEnvironment().validateRequiredProperties();
   this.propertyResolver.validateRequiredProperties();
 ~~~
 
-#### obtainFreshBeanFactory
+### obtainFreshBeanFactory
 获得初始的beanfactory
 ~~~
 ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();
