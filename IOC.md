@@ -3,10 +3,37 @@
 ## Start Spring
 
 ~~~
-ClassPathXmlApplicationContext ac = new ClassPathXmlApplicationContext(configLocation);
+ClassPathXmlApplicationContext ac = new ClassPathXmlApplicationContext(configLocations);
 ~~~ 
 
-重要的模板方法AbstractApplicationContext.refresh()定义了所有的启动过程
+## setConfiguration(configLocations)
+AbstractRefreshableConfigApplicationContext.setConfigLocations()
+~~~
+			for (int i = 0; i < locations.length; i++) {
+				this.configLocations[i] = resolvePath(locations[i]).trim();
+			}
+~~~
+~~~
+	protected String resolvePath(String path) {
+		return getEnvironment().resolveRequiredPlaceholders(path);
+	}
+~~~
+~~~
+	protected ConfigurableEnvironment createEnvironment() {
+		return new StandardEnvironment();
+	}
+~~~
+Environment即spring的运行环境，其中两个关键方面为profiles和properties.
+  - 设置profiles的方法
+~~~
+context.getEnvironment().setActiveProfiles()
+~~~
+或者在配置文件在配置spring.profiles.active属性
+  - Property
+environment.getProperty()中委派给propertyResolver来获取属性
+
+
+## 重要的模板方法AbstractApplicationContext.refresh()定义了所有的启动过程
 
 ### prepareRefresh
 
