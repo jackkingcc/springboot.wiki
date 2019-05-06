@@ -22,4 +22,7 @@ this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
 - SERVLET：基于servlet的web应用
 - REACTIVE： reactive web应用
 
+### getSpringFactoriesInstances
+在META-INF目录下的配置文件spring.factories中查找所有的配置类
+
 ### deduceMainApplicationClass
