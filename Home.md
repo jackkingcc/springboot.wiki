@@ -21,3 +21,6 @@ this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
 - NONE: 非web类型
 - SERVLET：基于servlet的web应用
 - REACTIVE： reactive web应用
+
+### ApplicationContextInitializer
+初始化并设置
