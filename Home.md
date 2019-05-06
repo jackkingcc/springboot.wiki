@@ -1,1 +1,23 @@
-Welcome to the springboot wiki!
+# Spring Boot
+## 流程
+总入口，借助静态方法来启功程序
+~~~ 
+SpringApplication.run(class<?>,args)
+~~~
+创建SpringApplication
+~~~
+SpringApplication(ResourceLoader resourceLoader, Class<?>... primarySources){
+this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
+		this.webApplicationType = WebApplicationType.deduceFromClasspath();
+		setInitializers((Collection) getSpringFactoriesInstances(
+				ApplicationContextInitializer.class));
+		setListeners((Collection) getSpringFactoriesInstances(ApplicationListener.class));
+		this.mainApplicationClass = deduceMainApplicationClass();
+}
+~~~
+
+### WebApplicationType
+标记应用类型，分为
+- NONE: 非web类型
+- SERVLET：基于servlet的web应用
+- REACTIVE： reactive web应用
