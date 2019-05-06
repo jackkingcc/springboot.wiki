@@ -22,5 +22,4 @@ this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
 - SERVLET：基于servlet的web应用
 - REACTIVE： reactive web应用
 
-### ApplicationContextInitializer
-初始化并设置
+### deduceMainApplicationClass
