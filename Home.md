@@ -45,4 +45,21 @@ SpringApplicationRunListeners listeners = getRunListeners(args);
 				new ApplicationStartingEvent(this.application, this.args));
 	}
 ~~~
+SimpleApplicationEventMulticaster.mulcastEvent(ApplicationEvent event,ResolvableType eventType)的代码
+~~~
+ResolvableType type = (eventType != null ? eventType : resolveDefaultEventType(event));
+for (final ApplicationListener<?> listener : getApplicationListeners(event, type)) {
+	Executor executor = getTaskExecutor();
+	if (executor != null) {
+		executor.execute(() -> invokeListener(listener, event));
+	}
+	else {
+		invokeListener(listener, event);
+	}
+}
+~~~
+getApplicationListeners获取所有符合给定event type的application listener
+~~~
+
+~~~
 - 
