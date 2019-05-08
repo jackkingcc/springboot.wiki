@@ -39,4 +39,10 @@ SpringApplicationRunListeners listeners = getRunListeners(args);
 ~~~
 主要的SpringApplicationRunListener列表
 - EventPublishingRunListener
+~~~
+	public void starting() {
+		this.initialMulticaster.multicastEvent(
+				new ApplicationStartingEvent(this.application, this.args));
+	}
+~~~
 - 
