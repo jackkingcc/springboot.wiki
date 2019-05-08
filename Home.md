@@ -60,6 +60,16 @@ for (final ApplicationListener<?> listener : getApplicationListeners(event, type
 ~~~
 getApplicationListeners获取所有符合给定event type的application listener
 ~~~
-
+retriever = new ListenerRetriever(true);
+Collection<ApplicationListener<?>> listeners =
+		retrieveApplicationListeners(eventType, sourceType, retriever);
+this.retrieverCache.put(cacheKey, retriever);
+return listeners;
+~~~
+supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event
+~~~
+GenericApplicationListener smartListener = (listener instanceof GenericApplicationListener ?
+		(GenericApplicationListener) listener : new GenericApplicationListenerAdapter(listener));
+return (smartListener.supportsEventType(eventType) && smartListener.supportsSourceType(sourceType));
 ~~~
 - 
