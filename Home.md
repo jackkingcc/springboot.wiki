@@ -1,6 +1,6 @@
 # Spring Boot
-## 流程
-总入口，借助静态方法来启功程序
+
+## 总入口，借助静态方法来启功程序
 ~~~ 
 SpringApplication.run(class<?>,args)
 ~~~
@@ -26,3 +26,17 @@ this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
 在META-INF目录下的配置文件spring.factories中查找所有的配置类
 
 ### deduceMainApplicationClass
+
+## 创建SpringApplication后，启动
+~~~
+Springapplication.run()
+~~~
+## 获取SpringApplicationRunListener
+通过getSpringFactoriesInstances的方式来获取所有配置的run listener，并调用linsterner.starting方法启动
+~~~
+SpringApplicationRunListeners listeners = getRunListeners(args);
+		listeners.starting();
+~~~
+主要的SpringApplicationRunListener列表
+- EventPublishingRunListener
+- 
