@@ -103,4 +103,6 @@ else {
 	return (this.declaredEventType == null || this.declaredEventType.isAssignableFrom(eventType));
 }
 ~~~
+## Invoke listener
+ApplicationEventMulticaster的invokerlistener来调用listener.onApplicationEvent(event). 
 
