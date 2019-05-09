@@ -73,20 +73,34 @@ for (ApplicationListener<?> listener : application.getListeners()) {
 	this.initialMulticaster.addApplicationListener(listener);
 }
 ~~~
-supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event. 可以看到listener会被强制适配为GenericApplicationListener。
+supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event. 
 ~~~
 GenericApplicationListener smartListener = (listener instanceof GenericApplicationListener ?
 		(GenericApplicationListener) listener : new GenericApplicationListenerAdapter(listener));
 return (smartListener.supportsEventType(eventType) && smartListener.supportsSourceType(sourceType));
 ~~~
-适配器GenericApplicationListenerAdapter中的supportsEventType方法，此时listener为SmartApplicationListener
+根据listener的类型，分为以下3种情况
+- GenericApplicationListener
+调用listener本身的supportsEventType
+- SmartApplicationListener。
+listener会被强制适配为GenericApplicationListener。适配器GenericApplicationListenerAdapter中的supportsEventType方法，调用SmartApplicationListener的supportsEventType。
 ~~~
 if (this.delegate instanceof SmartApplicationListener) {
 	Class<? extends ApplicationEvent> eventClass = (Class<? extends ApplicationEvent>) eventType.resolve();
 	return (eventClass != null && ((SmartApplicationListener) this.delegate).supportsEventType(eventClass));
 }
+~~~
+apdater的supportSourceType的方法如下，看出非SmartApplicationListener默认支持所有的sourcetype.这也是SmartApplicationListener的主要区别
+~~~
+return !(this.delegate instanceof SmartApplicationListener) ||
+		((SmartApplicationListener) this.delegate).supportsSourceType(sourceType);
+~~~
+
+- 其他类型
+根据GenericApplicationListenerAdapter的变量declaredEventType 来判断
+~~~
 else {
 	return (this.declaredEventType == null || this.declaredEventType.isAssignableFrom(eventType));
 }
 ~~~
-- 
+
