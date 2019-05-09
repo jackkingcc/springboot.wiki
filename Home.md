@@ -108,3 +108,8 @@ else {
 ApplicationEventMulticaster的invokerlistener来调用listener.onApplicationEvent(event). 
 ## createApplicationContext
 ## prepareContext
+### applyInitializers
+~~~
+initializer.initialize(context);
+~~~
+### listener.contextPrepared
