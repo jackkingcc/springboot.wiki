@@ -113,3 +113,9 @@ ApplicationEventMulticaster的invokerlistener来调用listener.onApplicationEven
 initializer.initialize(context);
 ~~~
 ### listener.contextPrepared
+### load beans
+### listener.contextLoaded
+
+## refreshContext
+调用ApplicationContext的refresh方法
+
