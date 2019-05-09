@@ -66,14 +66,27 @@ Collection<ApplicationListener<?>> listeners =
 this.retrieverCache.put(cacheKey, retriever);
 return listeners;
 ~~~
-默认的ListenerRetriever来获取所有的applicationListener
+默认的ListenerRetriever来获取所有的applicationListener,ListenerRetriever在EventPublishingRunListener的构造函数被调用时加载了springApplication的listener
 ~~~
-
+this.initialMulticaster = new SimpleApplicationEventMulticaster();
+for (ApplicationListener<?> listener : application.getListeners()) {
+	this.initialMulticaster.addApplicationListener(listener);
+}
 ~~~
-supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event
+supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event. 可以看到listener会被强制适配为GenericApplicationListener。
 ~~~
 GenericApplicationListener smartListener = (listener instanceof GenericApplicationListener ?
 		(GenericApplicationListener) listener : new GenericApplicationListenerAdapter(listener));
 return (smartListener.supportsEventType(eventType) && smartListener.supportsSourceType(sourceType));
+~~~
+适配器GenericApplicationListenerAdapter中的supportsEventType方法，此时listener为SmartApplicationListener
+~~~
+if (this.delegate instanceof SmartApplicationListener) {
+	Class<? extends ApplicationEvent> eventClass = (Class<? extends ApplicationEvent>) eventType.resolve();
+	return (eventClass != null && ((SmartApplicationListener) this.delegate).supportsEventType(eventClass));
+}
+else {
+	return (this.declaredEventType == null || this.declaredEventType.isAssignableFrom(eventType));
+}
 ~~~
 - 
