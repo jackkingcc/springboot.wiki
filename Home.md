@@ -66,6 +66,10 @@ Collection<ApplicationListener<?>> listeners =
 this.retrieverCache.put(cacheKey, retriever);
 return listeners;
 ~~~
+默认的ListenerRetriever来获取所有的applicationListener
+~~~
+
+~~~
 supportsEvent(ApplicationListener<?> listener, ResolvableType eventType, Class<?> sourceType)来判断该listenser是不是支持该event
 ~~~
 GenericApplicationListener smartListener = (listener instanceof GenericApplicationListener ?
