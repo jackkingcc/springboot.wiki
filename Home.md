@@ -37,6 +37,7 @@ Springapplication.run()
 SpringApplicationRunListeners listeners = getRunListeners(args);
 		listeners.starting();
 ~~~
+## 启动ApplicationListener
 主要的SpringApplicationRunListener列表
 - EventPublishingRunListener
 ~~~
